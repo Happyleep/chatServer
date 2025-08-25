@@ -6,7 +6,7 @@ using namespace std;
 using namespace muduo;
 
 // 获取单例对象的接口函数
-ChatService *ChatService::instance()
+ChatService* ChatService::instance()
 {
     static ChatService service;
     return &service;
@@ -14,7 +14,7 @@ ChatService *ChatService::instance()
 
 // 注册消息以及对应的Handler回调操作
 ChatService::ChatService()
-{
+{ 
     // 用户基本业务管理相关事件处理回调注册
     _msgHandlerMap.insert({LOGIN_MSG, std::bind(&ChatService::login, this, _1, _2, _3)});
     _msgHandlerMap.insert({LOGINOUT_MSG, std::bind(&ChatService::loginout, this, _1, _2, _3)});
@@ -98,6 +98,7 @@ void ChatService::login(const TcpConnectionPtr &conn, json &js, Timestamp time)
             response["errno"] = 0;
             response["id"] = user.getId();
             response["name"] = user.getName();
+
             // 查询该用户是否有离线消息
             vector<string> vec = _offlineMsgModel.query(id);
             if (!vec.empty())
@@ -262,7 +263,7 @@ void ChatService::oneChat(const TcpConnectionPtr &conn, json &js, Timestamp time
         }
     }
 
-    // 查询toid是否在线 
+    // 查询toid是否在线  可能在其他服务器上登录
     User user = _userModel.query(toid);
     if (user.getState() == "online")
     {

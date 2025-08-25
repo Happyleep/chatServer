@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Server Web Interface</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <h1>Chat Server Web Interface</h1>
+    <div>
+        <h2>Login</h2>
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="login()">Login</button>
+    </div>
+    <div>
+        <h2>Send Message</h2>
+        <input type="text" id="message" placeholder="Message">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <script>
+        function login() {
+            const username = $('#username').val();
+            const password = $('#password').val();
+            $.post('/api/login', { username, password }, function(data) {
+                alert(data.message);
+            });
+        }
+
+        function sendMessage() {
+            const message = $('#message').val();
+            $.post('/api/send_message', { message }, function(data) {
+                alert(data.message);
+            });
+        }
+    </script>
+</body>
+</html>

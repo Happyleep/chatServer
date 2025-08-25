@@ -299,7 +299,7 @@ void readTaskHandler(int clientfd)
         // 接收ChatServer转发的数据，反序列化生成json数据对象
         json js = json::parse(buffer);
         int msgtype = js["msgid"].get<int>();
-        if (ONE_CHAT_MSG == msgtype)
+        if (ONE_CHAT_MSG == msgtype) 
         {
             cout << js["time"].get<string>() << " [" << js["id"] << "]" << js["name"].get<string>()
                  << " said: " << js["msg"].get<string>() << endl;
@@ -373,7 +373,7 @@ void groupchat(int, string);
 // "loginout" command handler
 void loginout(int, string);
 
-// 系统支持的客户端命令列表
+// 系统支持的客户端命令列表  
 unordered_map<string, string> commandMap = {
     {"help", "显示所有支持的命令，格式help"},
     {"chat", "一对一聊天，格式chat:friendid:message"},

@@ -1,0 +1,10 @@
+/data/project/chatserver/chatserver-learn/build/CMakeFiles/edit_cache.dir
+/data/project/chatserver/chatserver-learn/build/CMakeFiles/rebuild_cache.dir
+/data/project/chatserver/chatserver-learn/build/src/CMakeFiles/edit_cache.dir
+/data/project/chatserver/chatserver-learn/build/src/CMakeFiles/rebuild_cache.dir
+/data/project/chatserver/chatserver-learn/build/src/server/CMakeFiles/ChatServer.dir
+/data/project/chatserver/chatserver-learn/build/src/server/CMakeFiles/edit_cache.dir
+/data/project/chatserver/chatserver-learn/build/src/server/CMakeFiles/rebuild_cache.dir
+/data/project/chatserver/chatserver-learn/build/src/client/CMakeFiles/ChatClient.dir
+/data/project/chatserver/chatserver-learn/build/src/client/CMakeFiles/edit_cache.dir
+/data/project/chatserver/chatserver-learn/build/src/client/CMakeFiles/rebuild_cache.dir

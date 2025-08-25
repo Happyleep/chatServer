@@ -14,10 +14,11 @@ string func1()
     js["msg_type"] = 2;
     js["from"] = "zhang san";
     js["to"] = "li si";
-    js["msg"] = "hello, what are you doing now?";
-
+    js["msg"] = "hello";
+    // 序列化后的字符串
     string sendBuf = js.dump();
-    //cout<<sendBuf.c_str()<<endl;
+    cout << sendBuf.c_str() << endl;
+    //cout << js << std::endl; // 直接输出，key-value {"from":"zhang san","msg" : "hello"}无序的
     return sendBuf;
 }
 
@@ -25,7 +26,7 @@ string func1()
 string func2()
 {
     json js;
-    // 添加数组
+    // 添加数组 键对应的值，可以是复杂类型
     js["id"] = {1, 2, 3, 4, 5};
     // 添加key-value
     js["name"] = "zhang san";
@@ -68,21 +69,23 @@ int main()
 {
     string recvBuf = func1();
     // 数据的反序列化   json字符串 =》反序列化 数据对象（看作容器，方便访问）
+    // 返回一个json对象
     json jsbuf = json::parse(recvBuf);
     cout<<jsbuf["msg_type"]<<endl;
     cout<<jsbuf["from"]<<endl;
     cout<<jsbuf["to"]<<endl;
     cout<<jsbuf["msg"]<<endl;
 
-    // cout<<jsbuf["id"]<<endl;
+    // cout << jsbuf["id"] << endl;
     // auto arr = jsbuf["id"];
-    // cout<<arr[2]<<endl;
+    // cout << arr[2] << endl;
 
     // auto msgjs = jsbuf["msg"];
-    // cout<<msgjs["zhang san"]<<endl;
-    // cout<<msgjs["liu shuo"]<<endl;
+    // cout << msgjs["zhang san"] << endl;
+    // cout << msgjs["liu shuo"] << endl;
 
-    // vector<int> vec = jsbuf["list"]; // js对象里面的数组类型，直接放入vector容器当中
+    // func3
+    // vector<int> vec = jsbuf["list"]; // js对象里面的数组类型，直接放vector容器中
     // for (int &v : vec)
     // {
     //     cout << v << " ";

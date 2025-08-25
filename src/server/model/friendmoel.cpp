@@ -15,7 +15,7 @@ void FriendModel::insert(int userid, int friendid)
     }
 }
 
-// 返回用户好友列表
+// 返回用户好友列表 
 vector<User> FriendModel::query(int userid)
 {
     // 1.组装sql语句

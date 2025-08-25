@@ -53,11 +53,13 @@ private:
     {
         if (conn->connected())
         {
-            cout << conn->peerAddress().toIpPort() << " -> " << conn->localAddress().toIpPort() << " state:online" << endl;
+            cout << conn->peerAddress().toIpPort() << " -> " 
+                << conn->localAddress().toIpPort() << " state:online" << endl;
         }
         else
         {
-            cout << conn->peerAddress().toIpPort() << " -> " << conn->localAddress().toIpPort() << " state:offline" << endl;
+            cout << conn->peerAddress().toIpPort() << " -> " 
+                 << conn->localAddress().toIpPort() << " state:offline" << endl;
             conn->shutdown(); // close(fd)
             // _loop->quit();
         }

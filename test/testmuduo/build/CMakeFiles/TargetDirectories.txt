@@ -1,0 +1,3 @@
+/data/project/chatserver/chatserver-learn/test/testmuduo/build/CMakeFiles/server.dir
+/data/project/chatserver/chatserver-learn/test/testmuduo/build/CMakeFiles/edit_cache.dir
+/data/project/chatserver/chatserver-learn/test/testmuduo/build/CMakeFiles/rebuild_cache.dir

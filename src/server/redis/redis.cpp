@@ -112,6 +112,7 @@ bool Redis::unsubscribe(int channel)
 // 在独立线程中接收订阅通道中的消息
 void Redis::observer_channel_message()
 {
+    // redisGetReply是阻塞的。
     redisReply *reply = nullptr;
     while (REDIS_OK == redisGetReply(this->_subcribe_context, (void **)&reply))
     {

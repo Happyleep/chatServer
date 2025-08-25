@@ -52,6 +52,7 @@ public:
     void handleRedisSubscribeMessage(int, string);
 
 private:
+    // 单例模式，构造函数私有化
     ChatService();
 
     // 存储消息id和其对应的业务处理方法
