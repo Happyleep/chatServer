@@ -28,7 +28,7 @@ bool MySQL::connect()
     if (p != nullptr)
     {
         // C和C++代码默认的编码字符是ASCII，如果不设置，从MySQL上拉下来的中文显示？
-        mysql_query(_conn, "set names gbk");
+        mysql_query(_conn, "set names gbk"); // 显示中文
         LOG_INFO << "connect mysql success!";
     }
     else

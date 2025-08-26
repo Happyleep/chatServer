@@ -49,7 +49,7 @@ MsgHandler ChatService::getHandler(int msgid)
     auto it = _msgHandlerMap.find(msgid);
     if (it == _msgHandlerMap.end())
     {
-        // 返回一个默认的处理器，空操作
+        // 返回一个默认的处理器，空操作  = 获取lambda表达式外部的参数
         return [=](const TcpConnectionPtr &conn, json &js, Timestamp) {
             LOG_ERROR << "msgid:" << msgid << " can not find handler!";
         };

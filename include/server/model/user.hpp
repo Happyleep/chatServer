@@ -4,10 +4,11 @@
 #include <string>
 using namespace std;
 
-// User表的ORM类
+// User表的ORM类  对象关系映射   数据库表结构 和 C++ 对象
 class User
 {
 public:
+    // 初始化  避免空指针或未初始化数据的问题
     User(int id = -1, string name = "", string pwd = "", string state = "offline")
     {
         this->id = id;

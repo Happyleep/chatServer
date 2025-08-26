@@ -4,6 +4,7 @@
 #include "user.hpp"
 
 // User表的数据操作类
+// 把数据库的增删改查操作抽象成类的方法
 class UserModel {
 public:
     // User表的增加方法

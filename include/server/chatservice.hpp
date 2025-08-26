@@ -1,5 +1,4 @@
-#ifndef CHATSERVICE_H
-#define CHATSERVICE_H
+#pragma once
 
 #include <muduo/net/TcpConnection.h>
 #include <unordered_map>
@@ -17,7 +16,8 @@ using namespace muduo::net;
 #include "json.hpp"
 using json = nlohmann::json;
 
-// 表示处理消息的事件回调方法类型
+// 一个消息id映射一个事件处理
+// 事件处理器 表示处理消息的事件回调方法类型
 using MsgHandler = std::function<void(const TcpConnectionPtr &conn, json &js, Timestamp)>;
 
 // 聊天服务器业务类
@@ -71,5 +71,3 @@ private:
     // redis操作对象
     Redis _redis;
 };
-
-#endif
